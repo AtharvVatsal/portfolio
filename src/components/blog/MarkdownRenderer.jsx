@@ -209,9 +209,9 @@ export const extractHeadings = (markdown) => {
 };
 
 // An image whose file is not there yet: the archive's empty mounting slot
-// (the case files' photo corners) holding the image's description, never a
-// broken image. Putting the file at its path fills the slot; the Markdown
-// does not change. Phrasing content only, as it sits inside a <p>.
+// (the case files' photo corners), never a broken image. Putting the file at
+// its path fills the slot; the Markdown does not change. Phrasing content only,
+// as it sits inside a <p>. The image description remains accessible by label.
 const ImageToCome = ({ alt }) => (
   <span
     role="img"
@@ -223,7 +223,6 @@ const ImageToCome = ({ alt }) => (
     <span aria-hidden="true" className="case-pending__corner case-pending__corner--bl" />
     <span aria-hidden="true" className="case-pending__corner case-pending__corner--br" />
     <span aria-hidden="true" className="meta-label">Image to come</span>
-    {alt && <span aria-hidden="true" className="mt-3 max-w-md text-small text-ink-muted">{alt}</span>}
   </span>
 );
 
@@ -276,8 +275,6 @@ const ZoomableBlogImage = ({ src, alt }) => {
           <Maximize2 size={13} />
         </span>
       </button>
-      {alt && <span className="-mt-6 mb-8 block text-small text-ink-muted">{alt}</span>}
-
       {zoomed && createPortal(
         <div
           role="dialog"
